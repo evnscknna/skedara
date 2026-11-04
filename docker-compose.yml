@@ -1,0 +1,13 @@
+services:
+  bot:
+    build: .
+    container_name: skedara
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - skedara-data:/app/data
+
+volumes:
+  skedara-data:
+

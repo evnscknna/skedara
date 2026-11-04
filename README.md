@@ -18,7 +18,7 @@ Skedara is a Discord bot that tracks upcoming esports matches, alerts your serve
 ## Setup & Installation
 
 ### 1. Prerequisites
-- [Node.js](https://nodejs.org/) (v16.14.0 or newer)
+- [Node.js](https://nodejs.org/) (v16.14.0 or newer) or [Docker](https://www.docker.com/)
 - A Discord Bot Token from the [Discord Developer Portal](https://discord.com/developers/applications)
 - An API key from [PandaScore](https://pandascore.co/)
 
@@ -37,10 +37,9 @@ cp .env.example .env
 ```
 Inside `.env`:
 ```env
-DISCORD_TOKEN=your_discord_bot_token_here
+DISCORD_BOT_TOKEN=your_discord_bot_token_here
+TEST_GUILD_ID=optional_test_server_id_here
 PANDASCORE_API_KEY=your_pandascore_api_key_here
-CLIENT_ID=your_discord_client_id_here
-GUILD_ID=your_test_guild_id_here
 POLL_INTERVAL_MINUTES=15
 ```
 
@@ -52,6 +51,20 @@ npm start
 Or run it in development mode (auto-reloads on file changes):
 ```bash
 npm run dev
+```
+
+### 5. Running with Docker
+You can also run the bot using Docker and Docker Compose. Ensure `.env` is populated first.
+
+Using Docker Compose:
+```bash
+docker compose up -d --build
+```
+
+Or using Docker CLI directly:
+```bash
+docker build -t skedara .
+docker run -d --name skedara --restart unless-stopped --env-file .env -v skedara-data:/app/data skedara
 ```
 
 ## Commands
